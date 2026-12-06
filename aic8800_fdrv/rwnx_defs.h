@@ -85,6 +85,12 @@
  * (ignored: hardware listens on the primary address as before) */
 #define HIGH_KERNEL_VERSION_ROC_RX_ADDR KERNEL_VERSION(7, 2, 0)
 
+/* kernel >= 7.3: cfg80211 allocates the cookie itself and passes it by value
+ * to remain_on_channel, mgmt_tx and probe_peer (formerly probe_client); the
+ * driver must report that same cookie back. cfg80211_probe_status() also
+ * takes a link_id */
+#define HIGH_KERNEL_VERSION_CFG_COOKIE KERNEL_VERSION(7, 3, 0)
+
 
 
 #if LINUX_VERSION_CODE >= HIGH_KERNEL_VERSION
@@ -674,6 +680,8 @@ struct rwnx_roc_elem {
     bool mgmt_roc;
     /* Indicate if we have switch on the RoC channel */
     bool on_chan;
+    /* Cookie identifying this RoC towards cfg80211 */
+    u64 cookie;
 };
 
 /* Structure containing channel survey information received from MAC */

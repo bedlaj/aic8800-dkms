@@ -129,6 +129,8 @@ struct rwnx_sw_txhdr {
 #endif
 	u32 need_cfm;
     struct sk_buff *skb;
+    /* Cookie reported to cfg80211 in the mgmt TX status */
+    u64 mgmt_cookie;
 
     size_t map_len;
     dma_addr_t dma_addr;
